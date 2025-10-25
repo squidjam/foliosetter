@@ -1,0 +1,14 @@
+{
+  "name": "foliosetter-backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "fastify": "^4.23.0"
+  }
+}
+

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+backend/dev.db
+backend/data/
+backend/storage/
+.vscode/
+.idea/
+.DS_Store
+
