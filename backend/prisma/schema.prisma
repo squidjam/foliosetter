@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PubType {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  specJson    String
+  templates   String?
+  createdAt   DateTime @default(now())
+  publications Publication[]
+}
+
+model Publication {
+  id        Int      @id @default(autoincrement())
+  title     String
+  slug      String?  @unique
+  summary   String?
+  body      String?
+  pubtype   PubType? @relation(fields: [pubtypeId], references: [id])
+  pubtypeId Int?
+  metadata  String?
+  status    String   @default("draft")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
